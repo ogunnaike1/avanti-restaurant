@@ -3,8 +3,12 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import Logo from "./Logo";
-import { longDate, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/whatsapp";
-import { RESERVATION_TIMES } from "@/lib/business";
+import { longDate } from "@/lib/reservation-mail";
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_EMAIL_HREF,
+  RESERVATION_TIMES,
+} from "@/lib/business";
 
 const sizes = ["1", "2", "3", "4", "5", "6", "7", "8+"];
 
@@ -18,7 +22,7 @@ type Confirmation = {
   reference: string;
   date: string;
   time: string;
-  whatsappUrl: string;
+  mailUrl: string;
 };
 
 export default function ReservationForm({
@@ -67,12 +71,11 @@ export default function ReservationForm({
       setConfirmation(confirmed);
 
       /*
-       * Hand straight over to WhatsApp. This runs after an await, so a strict
-       * pop-up blocker may refuse it and return null — the confirmation screen
-       * always shows the same link as a button, so a blocked hand-off costs the
-       * guest one tap rather than the booking.
+       * Hand straight over to the guest's mail client. If nothing handles
+       * mailto: links, the confirmation screen shows the same link as a button
+       * and the address to write to, so the booking is never lost.
        */
-      window.open(confirmed.whatsappUrl, "_blank", "noopener,noreferrer");
+      window.location.href = confirmed.mailUrl;
     } catch {
       setFormError(
         "We could not reach the house. Check your connection and try again.",
@@ -99,32 +102,31 @@ export default function ReservationForm({
           />
           <p className="eyebrow m-0 mb-4 text-gold">One last step</p>
           <h3 className="m-0 mb-4 font-serif text-[30px] font-light text-ivory">
-            Send it on WhatsApp.
+            Send it by email.
           </h3>
           <p className="m-0 text-[15px] font-light leading-[1.8] text-stone">
             Your table for {longDate(confirmation.date)} at {confirmation.time} is written
-            out and ready. Press send in WhatsApp and the house has it —{" "}
+            out and ready. Press send in your email app and the house has it —{" "}
             <span className="text-gold">the table is not held until you do.</span>
           </p>
 
           <a
-            href={confirmation.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-opacity duration-300 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            href={confirmation.mailUrl}
+            className="mt-7 inline-flex items-center justify-center gap-2.5 rounded-full bg-gold px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-wine transition-opacity duration-300 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-white">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.24 8.23Z" />
+            <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current" strokeWidth="1.6">
+              <rect x="3" y="5" width="18" height="14" rx="1.5" />
+              <path d="m3.5 6.5 8.5 7 8.5-7" />
             </svg>
-            Send on WhatsApp
+            Send by email
           </a>
 
           <p className="m-0 mt-5 text-[14px] font-light leading-[1.8] text-stone/80">
             Your reference is{" "}
             <span className="text-gold">{confirmation.reference}</span>. If
-            WhatsApp will not open, call{" "}
-            <a href={`tel:+${WHATSAPP_NUMBER}`} className="text-gold">
-              {WHATSAPP_DISPLAY}
+            your email app will not open, write to{" "}
+            <a href={BUSINESS_EMAIL_HREF} className="text-gold">
+              {BUSINESS_EMAIL}
             </a>
             .
           </p>

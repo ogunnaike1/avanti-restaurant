@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { saveReservation, type Reservation } from "@/lib/reservations";
-import { reservationLink } from "@/lib/whatsapp";
+import { reservationLink } from "@/lib/reservation-mail";
 import { RESERVATION_TIMES } from "@/lib/business";
 
 export const runtime = "nodejs";
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
   };
 
   /*
-   * The guest's own WhatsApp client delivers the booking, so this write is only
+   * The guest's own mail client delivers the booking, so this write is only
    * a local convenience copy. It must never block the request: on a read-only
    * or ephemeral filesystem (Vercel and every other serverless host) it always
    * fails, and failing the request there would refuse every booking.
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
       date: reservation.date,
       time: reservation.time,
       // Built here so the message format has exactly one definition.
-      whatsappUrl: reservationLink(reservation),
+      mailUrl: reservationLink(reservation),
     },
     { status: 201 },
   );

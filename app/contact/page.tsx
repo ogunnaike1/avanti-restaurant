@@ -45,7 +45,7 @@ export default function ContactPage() {
             <em>is waiting.</em>
           </h1>
           <p className="mx-auto m-0 max-w-[52ch] text-base font-light leading-[1.9] text-stone text-pretty">
-            Fill in your details below, then send your request on WhatsApp for confirmation.
+            Fill in your details below, then send your request by email for confirmation.
             For larger parties, please call us directly.
           </p>
         </div>

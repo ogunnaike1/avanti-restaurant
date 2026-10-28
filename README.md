@@ -78,11 +78,11 @@ and it rounds the corners itself. The shortcut is named by `appleWebApp.title` i
 
 ## WhatsApp
 
-`WhatsAppButton` is mounted once in the root layout and floats bottom-right on every page at
+General chat only; reservations use email. `WhatsAppButton` is mounted once in the root layout and floats bottom-right on every page at
 `z-[55]` — under the booking dialog (`z-[80]`), so it never covers the form. It links to
 `wa.me/2349158671409` with a prefilled message, which opens the app on a phone and WhatsApp Web on
 a desktop. The contact number, address, location, and motto are maintained in `lib/business.ts`
-and reused across pages, metadata, call links, and WhatsApp bookings.
+and reused across pages, metadata, call links, and links.
 
 ## Design tokens
 
@@ -148,23 +148,19 @@ Escape or a backdrop click, locks body scroll, and restores focus to whatever op
 
 Submitting POSTs JSON to `/api/reservations`, which validates server-side (name, email shape, phone
 digits, a date that is not in the past, a known sitting and party size), then returns a short
-reference like `AV-7A83` together with a ready-to-send WhatsApp link. Field errors come back as
+reference like `AV-7A83` together with a ready-to-send email link. Field errors come back as
 `{ errors: { field: msg } }` with a 400 and render under the inputs.
 
 ### How a booking reaches the house
 
-Bookings go to **WhatsApp, not email**. The route builds the message with `reservationLink()`
-(`lib/whatsapp.ts`) and the form hands it to the guest's own WhatsApp client — `window.open` on the
-`wa.me` link, with the same link repeated as a **Send on WhatsApp** button on the confirmation
-screen in case a pop-up blocker swallows the automatic hand-off.
+Bookings go to **email** (`theavantirestaurant@gmail.com`, `BUSINESS_EMAIL` in `lib/business.ts`), not
+WhatsApp. The route builds a `mailto:` link with `reservationLink()` (`lib/reservation-mail.ts`) and the
+form hands it to the guest's own mail client, with the same link repeated as a **Send by email** button
+on the confirmation screen in case nothing handles it automatically.
 
-That means there are no credentials, no mail server and no API keys to keep alive. It also means
-**the booking only arrives when the guest presses send in WhatsApp.** The confirmation screen says
-so plainly ("the table is not held until you do"), because nothing else records the booking off-box.
-
-The house number is defined once, as `BUSINESS_PHONE` in `lib/business.ts`, and exposed as
-`WHATSAPP_NUMBER` by `lib/whatsapp.ts`. The float button, footer, contact page and booking form
-all share that number, so changing it in one place updates every surface.
+There are no credentials, mail server or API keys to keep alive. It also means **the booking only arrives
+when the guest presses send in their email app.** The confirmation screen says so plainly. If you want
+bookings delivered without the guest's involvement, add a server-side mail service (Resend, SendGrid, etc.).
 
 `lib/reservations.ts` still appends each booking to `.data/reservations.json` as a local
 convenience copy. That write is best-effort and never blocks a booking: serverless hosts (Vercel
@@ -172,8 +168,7 @@ included) have an ephemeral, largely read-only filesystem, so it simply logs a w
 on. Do not treat it as a record of bookings in production. `.data/` is gitignored.
 
 **On a serverless host** the file store will not persist; swap `saveReservation()` for a database
-write if you need bookings recorded server-side. The WhatsApp hand-off itself works anywhere — it
-is a link, not a network call from the server.
+write if you need bookings recorded server-side. The email hand-off works anywhere — it is a link.
 
 **One rule to keep**: the confirmation screen and the dialog's dismissal must never be gated on a
 Framer Motion `exit` animation. An earlier version wrapped both in `AnimatePresence`, and when those

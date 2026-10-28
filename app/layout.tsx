@@ -26,7 +26,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: "AVANTI Restaurant — Fine Dining, Ibadan",
-  description: `AVANTI Restaurant — ${BUSINESS_MOTTO} Exceptional cuisine, elegant ambiance and impeccable service in ${BUSINESS_LOCATION}. Reserve a table on WhatsApp.`,
+  description: `AVANTI Restaurant — ${BUSINESS_MOTTO} Exceptional cuisine, elegant ambiance and impeccable service in ${BUSINESS_LOCATION}. Reserve a table by email.`,
   applicationName: "AVANTI",
   // What iOS uses when the site is saved to the home screen. The icon itself is
   // app/apple-icon.png, which Next links as apple-touch-icon.
