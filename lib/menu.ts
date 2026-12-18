@@ -61,6 +61,8 @@ export const menu: MenuGroup[] = [
       item("Crispy Oriental Spring Rolls", undefined, 4000, "Light, crispy pastry rolls filled with a delicious savoury mixture, served with garlic mayo or spicy sauce"),
       item("Prime Beef Suya", undefined, 13500, "Tender beef slices coated in a rich, spicy suya blend and grilled to perfection, with a side of fries"),
       item("Char Chicken Suya", undefined, 8500, "Succulent chicken pieces marinated in traditional suya spices and grilled for a smoky, flavourful finish"),
+      item("Beef Tacos", undefined, 16500, "Tender, seasoned beef served in crispy taco shells, topped with fresh vegetables and a delicious blend of complementary sauces"),
+      item("Chicken Tacos", undefined, 15000, "Juicy, well-seasoned chicken served in crispy taco shells, complemented with fresh vegetables and a flavourful house sauce"),
     ],
   },
   {
